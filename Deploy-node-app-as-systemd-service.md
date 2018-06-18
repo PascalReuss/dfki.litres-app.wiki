@@ -2,11 +2,11 @@ The procedure is based on [this SO-post](https://stackoverflow.com/questions/401
 
 For details on systemd, see [this DigitalOcean article](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units).
 
-#### Enable proc
+## Enable proc
 
 Make sure `#!/usr/bin/env node` is present on line 1 of the exec Node file (`bin/www`)
 
-#### Service-file
+## Service-file
 
 Create `dfki-cbr.service` like 
 
@@ -30,7 +30,7 @@ WantedBy=multi-user.target
 
 and put it in `/etc/systemd/system/`.
 
-#### Systemctl
+## Systemctl
 
 Start with `sudo systemctl start dfki-cbr`.
 
@@ -39,3 +39,13 @@ Check status with `systemctl status dfki-cbr`.
 Check logs with `journalctl -u dfki-cbr`.
 
 Enable to run on root with `systemctl enable dfki-cbr`. 
+
+# Update web-app
+
+```bash
+> sudo systemctl stop dfki-cbr
+> cd /var/www/dfki-cbr
+> git pull origin master
+> npm install
+> sudo systemctl start dfki-cbr
+```
