@@ -1,3 +1,5 @@
+# How to do Literature Research using the SRA
+
 This project's Web-App is an implementation utilizing the developed "Systematic Research Approach" (SRA). Its main and only goal is to provide a useful application to make doing a literature research easier by
 
 1. speeding up the process
