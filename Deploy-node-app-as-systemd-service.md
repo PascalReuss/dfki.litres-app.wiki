@@ -8,21 +8,21 @@ Make sure `#!/usr/bin/env node` is present on line 1 of the exec Node file (`bin
 
 ## Service-file
 
-Create `dfki-cbr.service` like 
+Create `lit-res.service` like 
 
 ```Bash
 [Unit]
 Description=An app deploying a literature research approach
 
 [Service]
-ExecStart=/usr/bin/node /var/www/dfki-cbr/bin/www
+ExecStart=/usr/bin/node /var/www/litres-app/bin/www
 Restart=always
 #User=nogroup
 # Note RHEL/Fedora uses 'nobody', Debian/Ubuntu uses 'nogroup'
 #Group=nogroup
 #Environment=PATH=/usr/bin:/usr/local/bin
 Environment=NODE_ENV=production
-WorkingDirectory=/var/www/dfki-cbr
+WorkingDirectory=/var/www/litres-app
 
 [Install]
 WantedBy=multi-user.target
@@ -32,20 +32,20 @@ and put it in `/etc/systemd/system/`.
 
 ## Systemctl
 
-Start with `sudo systemctl start dfki-cbr`.
+Start with `sudo systemctl start lit-res`.
 
-Check status with `systemctl status dfki-cbr`.
+Check status with `systemctl status lit-res`.
 
-Check logs with `journalctl -u dfki-cbr`.
+Check logs with `journalctl -u lit-res`.
 
-Enable to run on root with `systemctl enable dfki-cbr`. 
+Enable to run on root with `systemctl enable lit-res`. 
 
 # Update web-app
 
 ```bash
-> sudo systemctl stop dfki-cbr
-> cd /var/www/dfki-cbr
+> sudo systemctl stop lit-res
+> cd /var/www/lit-res
 > git pull origin master
 > npm install
-> sudo systemctl start dfki-cbr
+> sudo systemctl start lit-res
 ```
