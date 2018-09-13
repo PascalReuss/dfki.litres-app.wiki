@@ -133,7 +133,11 @@ The depth-0 elements (SRE, Source, Query-Item, …) are document-names, depth-1 
 
 Concerning platforms / channels from which sources are being retrieved, their respective assessed quality is being recorded in SRE as source quality scores. The type of destination is furthermore recorded in the platform-attribute.
 
-Note that the scoring procedure is (as mentioned) subjective. As to which quality criteria are being applied: The following description aims to explain the thought process behind the evaluation and distribution of scores for the different types of scores recorded in the datastore. Structure is Type → Quality-Criterium → (Descr. short + Range), (Descr. long / explained).
+Note that the scoring procedure is (as mentioned) subjective. As to which quality criteria are being applied: 
+
+<details><summary>This description</summary>
+<p>
+
 
 - Source:
   - Subject Relevance
@@ -170,3 +174,9 @@ Note that the scoring procedure is (as mentioned) subjective. As to which qualit
   - Quality of Result (QoR)
     - How satisfying is the result? [0-7]
     - Subjectively speaking, this scores whether or not the query was processed to an extent that answers the underlying question in a satisfying and meaningful way.
+
+</p>
+</details>
+<br>
+
+aims to explain the thought process behind the evaluation and distribution of scores for the different types of scores recorded in the datastore. The structure is Type → Quality-Criterium → (Descr. short + Range), (Descr. long / explained).
